@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Guard | Security Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>CYBER GUARD</h2>
+
+            <nav>
+                <a class="active" href="#overview">Overview</a>
+                <a href="#processes">Process Monitor</a>
+                <a href="#threats">Threat Detection</a>
+                <a href="#history">Alert History</a>
+                <a href="#settings">Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">SYSTEM PROTECTION ACTIVE</div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="main-content" id="overview">
+
+            <header class="topbar">
+                <div>
+                    <h1>Security Dashboard</h1>
+                    <p>Real-time system monitoring and threat detection</p>
+                </div>
+
+                <span class="status">● SYSTEM ONLINE</span>
+            </header>
+
+            <!-- Dashboard Metrics -->
+            <section class="metrics">
+
+                <div class="metric-card">
+                    <p>Running Processes</p>
+                    <h2 id="process-count">--</h2>
+                </div>
+
+                <div class="metric-card">
+                    <p>CPU Usage</p>
+                    <h2 id="cpu-usage">--%</h2>
+                </div>
+
+                <div class="metric-card">
+                    <p>RAM Usage</p>
+                    <h2 id="ram-usage">--%</h2>
+                </div>
+
+                <div class="metric-card">
+                    <p>Threats Detected</p>
+                    <h2 id="threat-count">--</h2>
+                </div>
+
+            </section>
+            <!-- System Performance Charts -->
+<section class="charts">
+
+    <div class="panel chart-panel">
+        <h2>CPU Usage History</h2>
+        <canvas id="cpu-chart"></canvas>
+    </div>
+
+    <div class="panel chart-panel">
+        <h2>RAM Usage History</h2>
+        <canvas id="ram-chart"></canvas>
+    </div>
+
+</section>
+            <!-- Process Monitor -->
+            <section class="panel" id="processes">
+
+                <h2>Process Monitor</h2>
+
+                <p class="panel-subtitle">
+                    Live information about running system processes
+                </p>
+                
+                <div class="process-controls">
+
+                    <input
+                        type="text"
+                        id="process-search"
+                        placeholder="Search process name or PID..."
+                    >
+
+                    <button id="toggle-processes">Show All</button>
+
+                    <span id="process-summary">
+        Showing top 50 processes
+                    </span>
+
+                </div>
+
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Process Name</th>
+                                <th>PID</th>
+                                <th>CPU Usage</th>
+                                <th>RAM Usage</th>
+                                <th>Executable Path</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="process-table">
+                            <tr>
+                                <td colspan="5">Loading processes...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Threat Detection -->
+            <section class="panel" id="threats">
+
+                <h2>Threat Detection</h2>
+
+                <p class="panel-subtitle">
+                    Suspicious processes identified by the detection engine
+                </p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Process</th>
+                                <th>PID</th>
+                                <th>Risk Score</th>
+                                <th>Severity</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="threat-table">
+                            <tr>
+                                <td colspan="5">Loading security data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+<!-- Alert History -->
+<section class="panel" id="history">
+
+    <h2>Alert History</h2>
+
+    <p class="panel-subtitle">
+        Previously detected and saved security alerts
+    </p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Process Name</th>
+                    <th>PID</th>
+                    <th>Risk Score</th>
+                    <th>Severity</th>
+                    <th>Detection Reason</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="alert-history-table">
+                <tr>
+                    <td colspan="6">Loading alert history...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+            <footer>
+                Cyber Guard Security Monitoring System
+            </footer>
+
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
